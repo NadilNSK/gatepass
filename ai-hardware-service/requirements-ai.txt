@@ -1,0 +1,7 @@
+# Phase 7 Computer Vision & Hardware Driver Dependencies
+# Install in a Python 3.11/3.12 virtual environment during Phase 7 (AI Recognition & Hardware Integration):
+# opencv-python-headless>=4.10.0
+# ultralytics>=8.3.0
+# easyocr>=1.7.2
+# pyserial>=3.5
+# pymodbus>=3.7.0

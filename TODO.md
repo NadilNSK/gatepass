@@ -1,7 +1,7 @@
 # TODO — SFGPACS Implementation Backlog
 
 **Last Updated:** 2026-12-30  
-**Current Gate:** Phase 1 in progress — `frontend/` and `ai-hardware-service/` scaffolded & test-verified; awaiting Docker Desktop startup to complete `backend/` (Laravel 11+ & MySQL 8) scaffolding.
+**Current Gate:** Phase 1 & Phase 2 complete and verified — ready to execute **Phase 3 (Authentication, RBAC, Users & Immutable Audit Logs)**.
 
 ---
 
@@ -11,22 +11,23 @@
 
 ---
 
-## Phase 1 — Environment & Monorepo Scaffolding
+## Phase 1 — Environment & Monorepo Scaffolding (Completed)
 - [x] Verify Git repository (`main` synced with `origin`) and `.gitignore` exclusion of `.venv/`, `node_modules/`, `dist/`, `.env`.
 - [x] Create Docker Compose local stack (`docker-compose.yml`, `docker/backend/Dockerfile`, `docker/ai-hardware/Dockerfile`) and validate with `docker compose config --quiet`.
 - [x] Create `.env.example` templates for root, `backend/`, `frontend/`, and `ai-hardware-service/`.
 - [x] Scaffold `frontend/` (React 18 + TypeScript + Vite + Tailwind CSS with SFGPACS Natural Industrial tokens + `AppShell` + Vitest tests passing + production build passing).
 - [x] Scaffold `ai-hardware-service/` (Python 3.12 FastAPI + Pydantic v2 + internal token auth + hardware simulators + pytest 6/6 passing).
-- [ ] **BLOCKED (Start Docker Desktop):** Run `docker compose up -d --build mysql backend` and scaffold `backend/` (Laravel 11+, Sanctum, Reverb, Excel, DomPDF, PHPUnit/Pest).
-- [ ] Verify live `/api/v1/health` (Laravel <-> MySQL 8) and end-to-end connectivity with `frontend/` and `ai-hardware-service/`.
+- [x] Boot Docker stack (`mysql:8.0`, PHP 8.3 `backend`, Python 3.12 `ai-hardware-service`) and scaffold `backend/` (Laravel 13.50.0 + Sanctum 4.5.0 + PHPUnit on MySQL 8).
+- [x] Verify live `/api/v1/health` (Laravel <-> MySQL 8 <-> AI Hardware Service) and end-to-end connectivity.
 
-## Phase 2 — UI Shell & Database Schema
-- [ ] Build reusable UI component library matching `UI_DESIGN_REFERENCE.md` (AppShell, Forest Green collapsible sidebar, sticky top bar, KPI cards, DataTable, FilterBar, StatusBadge, Buttons, Modal/Drawer, Form controls).
-- [ ] Create MySQL 8 migrations for all 31 core tables + supporting pivots (`role_permission`).
-- [ ] Create seeders for roles, permissions, default factory departments, 4 gates (G-01..G-04), default system settings, and demo Super Admin / roles for testing.
+## Phase 2 — UI Shell & Database Schema (Completed)
+- [x] Build reusable UI component library matching `UI_DESIGN_REFERENCE.md` (`AppShell` with responsive mobile drawer + top bar, `KpiCard`, `DataTable`, `FilterToolbar`, `StatusBadge`, `Button`, `Modal`, `FormControls`, `AdvisoryNotice`, SVG `Charts`, and domain formatters).
+- [x] Create MySQL 8 migrations for all 31 core tables + supporting pivot (`role_permission`), verified forward and rollback.
+- [x] Create idempotent seeders for 6 roles, 31 permissions, 6 factory departments, 4 gates (`G-01`..`G-04`), 8 LAN devices, default `system_settings`, and non-production demo accounts for testing.
 
-## Phase 3 — Authentication, RBAC & Audit Logs
-- [ ] Implement Sign In screen (terminal selector, shift indicator, LAN status) and Sanctum auth endpoints.
+## Phase 3 — Authentication, RBAC & Audit Logs (Next Up)
+- [x] Build Stitch Sign In screen UI (`SignInPage.tsx` with terminal selector, shift indicator, LAN status).
+- [ ] Implement Sanctum auth endpoints (`POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `GET /auth/gates`) and wire frontend AuthContext + protected routes.
 - [ ] Implement server-side RBAC policies/middleware across all 6 core roles + operational scopes.
 - [ ] Implement immutable `AuditLogService` and Audit Logs screen with search, module filter, and LAN IP capture.
 - [ ] Implement User & Role Management screen and APIs.

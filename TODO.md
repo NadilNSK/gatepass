@@ -1,25 +1,24 @@
 # TODO — SFGPACS Implementation Backlog
 
 **Last Updated:** 2026-12-30  
-**Current Gate:** Awaiting user review and approval of Phase 0 analysis, proposed architecture, and documentation before executing Phase 1.
+**Current Gate:** Phase 1 in progress — `frontend/` and `ai-hardware-service/` scaffolded & test-verified; awaiting Docker Desktop startup to complete `backend/` (Laravel 11+ & MySQL 8) scaffolding.
 
 ---
 
-## Gate 0 — Pending User Approval
-- [ ] User reviews `REQUIREMENTS_SPECIFICATION.md`, `UI_DESIGN_REFERENCE.md`, `DATABASE_DESIGN.md`, `TECHNICAL_DOCUMENTATION.md`, `PROJECT_ROADMAP.md`, and `.gitignore`.
-- [ ] User confirms recommended stack (React + Vite + Tailwind CSS, Laravel 11+ Sanctum/Reverb, MySQL 8, Python FastAPI/OpenCV/YOLO/OCR) and TypeScript vs. JavaScript preference for frontend.
-- [ ] User confirms local installation plan for PHP 8.3+, Composer, MySQL 8, and Python 3.11/3.12 venv.
-- [ ] User authorizes `git init` and initial verified documentation commit (and provides GitHub remote URL if ready).
+## Gate 0 — Completed
+- [x] Phase 0 governance, requirements, UI, database, architecture, roadmap, and `.gitignore` completed and committed (`2d7306e`).
+- [x] Remote repository verified (`https://github.com/NadilNSK/gatepass.git`).
 
 ---
 
 ## Phase 1 — Environment & Monorepo Scaffolding
-- [ ] Initialize Git repository (`git init`) and verify `.gitignore` excludes all forbidden files.
-- [ ] Scaffold `backend/` (Laravel 11+, Sanctum, Reverb, Excel, DomPDF, PHPUnit/Pest).
-- [ ] Scaffold `frontend/` (React + Vite + Tailwind CSS configured with exact SFGPACS design tokens + Google Fonts / Material Symbols).
-- [ ] Scaffold `ai-hardware-service/` (Python FastAPI + Pydantic + OpenCV/adapter interfaces + hardware simulators).
-- [ ] Create `.env.example` templates for `backend/`, `frontend/`, and `ai-hardware-service/` (never commit `.env`).
-- [ ] Verify `/api/v1/health` and frontend-to-backend connectivity.
+- [x] Verify Git repository (`main` synced with `origin`) and `.gitignore` exclusion of `.venv/`, `node_modules/`, `dist/`, `.env`.
+- [x] Create Docker Compose local stack (`docker-compose.yml`, `docker/backend/Dockerfile`, `docker/ai-hardware/Dockerfile`) and validate with `docker compose config --quiet`.
+- [x] Create `.env.example` templates for root, `backend/`, `frontend/`, and `ai-hardware-service/`.
+- [x] Scaffold `frontend/` (React 18 + TypeScript + Vite + Tailwind CSS with SFGPACS Natural Industrial tokens + `AppShell` + Vitest tests passing + production build passing).
+- [x] Scaffold `ai-hardware-service/` (Python 3.12 FastAPI + Pydantic v2 + internal token auth + hardware simulators + pytest 6/6 passing).
+- [ ] **BLOCKED (Start Docker Desktop):** Run `docker compose up -d --build mysql backend` and scaffold `backend/` (Laravel 11+, Sanctum, Reverb, Excel, DomPDF, PHPUnit/Pest).
+- [ ] Verify live `/api/v1/health` (Laravel <-> MySQL 8) and end-to-end connectivity with `frontend/` and `ai-hardware-service/`.
 
 ## Phase 2 — UI Shell & Database Schema
 - [ ] Build reusable UI component library matching `UI_DESIGN_REFERENCE.md` (AppShell, Forest Green collapsible sidebar, sticky top bar, KPI cards, DataTable, FilterBar, StatusBadge, Buttons, Modal/Drawer, Form controls).

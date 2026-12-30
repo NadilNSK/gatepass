@@ -11,8 +11,8 @@
 
 | Phase | Name | Est. Duration | Core Deliverables | Status |
 |---|---|---|---|---|
-| **0** | **Governance & Fresh Project Initialization** | Pre-Phase 1 | Permanent rules, Git quality policy, Requirements Spec, UI Design Reference, Database Design, Technical Architecture, `.gitignore`, Approval Gate | **Completed (Awaiting Review)** |
-| **1** | **Requirements Analysis & Environment Setup** | 1 week | Approved architecture confirmation, local dev environment (PHP 8.3+, Composer, MySQL 8, Node, Python venv), Git repository init, monorepo scaffolding (`backend/`, `frontend/`, `ai-hardware-service/`) | Pending Approval |
+| **0** | **Governance & Fresh Project Initialization** | Pre-Phase 1 | Permanent rules, Git quality policy, Requirements Spec, UI Design Reference, Database Design, Technical Architecture, `.gitignore`, Approval Gate | **Completed** |
+| **1** | **Requirements Analysis & Environment Setup** | 1 week | Approved architecture confirmation, Docker Compose local stack, Git remote verified, monorepo scaffolding (`frontend/` & `ai-hardware-service/` verified; `backend/` Laravel init awaiting Docker Desktop daemon) | **In Progress (Backend Blocked on Docker Daemon)** |
 | **2** | **UI Design System & Database Foundation** | 2 weeks | Tailwind Natural Industrial design tokens, persistent shell (Forest Green sidebar + sticky top bar + responsive drawer), reusable component library, all 31 MySQL migrations + seeders | Pending |
 | **3** | **Authentication, RBAC & User Management** | 1 week | Sign In screen (terminal selection + LAN status), Laravel Sanctum auth, 6 core roles + granular permissions, backend RBAC policies, User & Role Management screen, immutable Audit Log service & screen | Pending |
 | **4** | **Vehicle & Driver Management** | 2 weeks | Company & external vehicle registry, driver registry with encrypted/masked NIC, `driver_vehicle` mapping, private document uploads, insurance/fitness/licence expiry monitoring & alerts | Pending |

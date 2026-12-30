@@ -1,27 +1,25 @@
 # SFGPACS Backend — Laravel REST API
 
-This directory hosts the **Layer 2 (Application Layer)** Laravel 11+ REST API with Laravel Sanctum, Laravel Reverb, and MySQL 8 integration.
+This directory hosts the **Layer 2 (Application Layer)** Laravel 13 REST API with Laravel Sanctum, MySQL 8.0, controlled private media storage (`private_local`), and LAN integration with the Python AI & Hardware Service (`ai-hardware-service/`).
 
-## Current Status
-Pending Docker Desktop startup (or local PHP 8.3+ and Composer installation) to initialize the Laravel framework cleanly.
+## Quick Start (Docker Compose)
 
-## Initialization Steps (Once Docker Desktop is Running)
-
-From the project root (`D:\My Projects\gatepass`):
+From the repository root (`D:\My Projects\gatepass`):
 
 ```powershell
-# 1. Copy root .env template and set local dev passwords
+# 1. Copy environment templates (never commit .env files)
 Copy-Item .env.example .env
+Copy-Item backend\.env.example backend\.env
 
-# 2. Build and start MySQL 8 + PHP 8.3 backend container
-docker compose up -d --build mysql backend
+# 2. Start MySQL 8, Backend API, and AI Hardware Service
+docker compose up -d --build mysql backend ai-hardware-service
 
-# 3. Scaffold Laravel inside the backend container (temporary dir to preserve .env.example)
-docker compose exec backend sh -c "composer create-project laravel/laravel /tmp/laravel && cp -rn /tmp/laravel/. /var/www/html/ && rm -rf /tmp/laravel"
-
-# 4. Install Sanctum, Reverb, Excel, and DomPDF
-docker compose exec backend sh -c "php artisan install:api && php artisan install:broadcasting --reverb"
-
-# 5. Copy backend/.env.example -> backend/.env, generate APP_KEY, and run migrations & tests
-docker compose exec backend sh -c "cp .env.example .env && php artisan key:generate && php artisan migrate && php artisan test"
+# 3. Generate APP_KEY, migrate, seed, and verify test suite
+docker compose exec -T backend php artisan key:generate
+docker compose exec -T backend php artisan migrate --seed
+docker compose exec -T backend php artisan test
 ```
+
+## Health Verification
+
+- `GET /api/v1/health` checks live MySQL 8 connectivity and `ai-hardware-service` reachability.

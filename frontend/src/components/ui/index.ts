@@ -1,6 +1,14 @@
 export { AdvisoryNotice, type NoticeTone } from './AdvisoryNotice';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button';
 export { Card, CardHeader, type CardProps, type CardVariant } from './Card';
+export {
+  CategoryDonutChart,
+  DualStackedGateBars,
+  HorizontalProgressList,
+  type DonutSegment,
+  type ProgressBarItem,
+  type StackedGateItem,
+} from './Charts';
 export { DataTable, type DataTableColumn, type DataTableProps } from './DataTable';
 export {
   FilterToolbar,

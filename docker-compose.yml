@@ -1,0 +1,83 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sfgpacs-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-sfgpacs}
+      MYSQL_USER: ${DB_USERNAME:-sfgpacs_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-change_me_local_dev}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change_me_root_dev}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    container_name: sfgpacs-backend
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-sfgpacs}
+      DB_USERNAME: ${DB_USERNAME:-sfgpacs_user}
+      DB_PASSWORD: ${DB_PASSWORD:-change_me_local_dev}
+      AI_SERVICE_URL: http://ai-hardware-service:8085
+    command: >
+      sh -c "if [ -f artisan ]; then php artisan serve --host=0.0.0.0 --port=8000; else echo 'Backend not yet scaffolded. Run composer create-project inside backend container.' && tail -f /dev/null; fi"
+
+  ai-hardware-service:
+    build:
+      context: ./ai-hardware-service
+      dockerfile: ../docker/ai-hardware/Dockerfile
+    container_name: sfgpacs-ai-hardware
+    restart: unless-stopped
+    ports:
+      - "${AI_SERVICE_PORT:-8085}:8085"
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      HARDWARE_MODE: ${HARDWARE_MODE:-simulator}
+      ANPR_CONFIDENCE_THRESHOLD: ${ANPR_CONFIDENCE_THRESHOLD:-90.0}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-change_me_lan_service_token}
+    volumes:
+      - ./ai-hardware-service:/app
+
+  frontend:
+    image: node:22-alpine
+    container_name: sfgpacs-frontend
+    profiles: ["frontend"]
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:${BACKEND_PORT:-8000}/api/v1
+      VITE_AI_SERVICE_URL: http://localhost:${AI_SERVICE_PORT:-8085}
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+
+volumes:
+  mysql_data:
+  frontend_node_modules:
